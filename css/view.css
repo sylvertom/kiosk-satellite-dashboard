@@ -80,6 +80,7 @@ span.title-btn { cursor: default; }
 .dial { position: relative; }
 .dial svg { display: block; width: 100%; height: 100%; overflow: visible; touch-action: none; pointer-events: none; }
 .dial-hit { fill: none; stroke: transparent; stroke-width: 11; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
+.view:not(.active) .dial-hit { pointer-events: none; }
 .dial-track, .dial-fill { fill: none; stroke-width: 3.2; stroke-linecap: round; }
 .dial-track { stroke: var(--surface-2); }
 .dial-fill { stroke: url(#dial-grad); stroke-dasharray: var(--p, 0) 1; transition: stroke-dasharray 0.18s var(--ease); }

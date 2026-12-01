@@ -7,6 +7,10 @@ zip of the files to copy to Home Assistant ([Updating](docs/setup.md#updating)).
 
 ## Unreleased
 
+### Fixed
+
+- **Switching rooms**: an inactive room's hidden main-light dial no longer catches taps meant for another room's media card.
+
 ## 1.5.1 - 2026-10-30
 
 ### Fixed

@@ -239,6 +239,47 @@ export async function livingShow8() {
   await sleep(300);
   await p.shot('show8-office.png');
   await p.close();
+
+  // An invisible dial's SVG stroke can still catch taps unless its hit path is disabled.
+  const q = await openPage(1280, 800);
+  await q.s('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+    let v;
+    Object.defineProperty(window, 'KIOSK_CONFIG', { configurable: true, get: () => v, set: (c) => {
+      Object.assign(c.rooms.office, { main: { entity: 'light.office_lights', name: 'Office', icon: 'ceiling-light' } });
+      Object.assign(c.rooms.living, { media: { entity: 'media_player.apple_tv', name: 'Media' } });
+      v = c;
+    } });
+  })();` });
+  await load(q, 'room=office');
+  await q.eval(`Kiosk.showView('living')`);
+  check(await q.waitFor(`!document.querySelector('.view.active .media').hidden`), 'regression setup: living room media card is visible');
+  await sleep(500);
+  check(await q.eval(`getComputedStyle(document.querySelector('.view[data-room="office"] .dial-hit')).pointerEvents === 'none'
+    && getComputedStyle(document.querySelector('.view.active .dial-hit')).pointerEvents === 'stroke'`), 'only an inactive room dial stops receiving pointer events');
+  const overlap = await q.eval(`(() => {
+    const path = document.querySelector('.view[data-room="office"] .dial-hit');
+    const media = document.querySelector('.view.active .media').getBoundingClientRect();
+    const svg = path.ownerSVGElement, matrix = svg.getScreenCTM(), point = svg.createSVGPoint();
+    for (let deg = 120; deg <= 420; deg += 2) {
+      const rad = deg * Math.PI / 180;
+      point.x = 50 + 46 * Math.cos(rad); point.y = 50 + 46 * Math.sin(rad);
+      const p = point.matrixTransform(matrix);
+      if (p.x >= media.left && p.x <= media.right && p.y >= media.top && p.y <= media.bottom) return { x: p.x, y: p.y };
+    }
+    return null;
+  })()`);
+  check(!!overlap, 'regression setup: the office dial arc overlaps the living room media card');
+  if (overlap) {
+    await q.eval(`(() => {
+      window.__inactiveRoomDialTarget = false;
+      document.addEventListener('pointerdown', (e) => {
+        if (e.target.closest && e.target.closest('.view[data-room="office"]')) window.__inactiveRoomDialTarget = true;
+      }, { capture: true, once: true });
+    })()`);
+    await q.tap(overlap.x, overlap.y);
+    check(await q.eval(`!window.__inactiveRoomDialTarget`), 'tapping the media card where the hidden office dial overlaps does not target the office view');
+  }
+  await q.close();
 }
 
 // 5b. The light tiles on an Echo Show 8 as Kiosk Satellite lays it out (960×600, 1rem = 20.4px): its width holds the dial
