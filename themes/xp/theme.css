@@ -73,6 +73,10 @@ html[data-theme="xp"] .dial.rim .dial-shine { stroke-width: 0.9; }
 html[data-theme="xp"] .dial-knob .knob { d: path("M 1.2 -0.8 L 1.2 0.8 L -0.4 0.8 L -1.2 0 L -0.4 -0.8 Z"); fill: #f7f6f1; stroke: #1c5180; stroke-width: 0.16; stroke-linejoin: round; }
 html[data-theme="xp"] .dial.rim .dial-knob .knob { transform: scale(1.8); }
 
+html[data-theme="xp"] .title-btn {
+  text-shadow: 0.06rem 0.06rem 0 #0f1089; 
+}
+
 /* ------------------------------------------------------------ buttons */
 html[data-theme="xp"] .chip, html[data-theme="xp"] .pop-actions button, html[data-theme="xp"] .menu-handle, html[data-theme="xp"] .pop-tab,
 html[data-theme="xp"] .media-btn, html[data-theme="xp"] .tile-icon, html[data-theme="xp"] .room-icon {
@@ -85,6 +89,9 @@ html[data-theme="xp"] .fav-switch button.on, html[data-theme="xp"] .room-off, ht
 html[data-theme="xp"] .menu-item.pressed {
   background-color: var(--accent); background-image: var(--xp-shine); color: var(--on-accent); border: 1px solid rgba(0, 0, 0, 0.35);
 }
+/* add a /textshadow/ to svg */
+html[data-theme="xp"] .menu-item svg, .sensor svg { filter: drop-shadow(0.06rem 0.06rem 0 #0f1089); }
+html[data-theme="xp"] .bar-text .name { text-shadow: 0.06rem 0.06rem 0 #0f1089; }
 html[data-theme="xp"] .bar-icon { background: var(--xp-button); border: 1px solid #003c74; text-shadow: none; }
 html[data-theme="xp"] .bar.off .bar-icon { color: #4b4b4b; }
 html[data-theme="xp"] .tile.on .tile-icon, html[data-theme="xp"] .pop-power { background-color: rgb(var(--tile-rgb)); background-image: var(--xp-shine); color: var(--on-tile); }
@@ -114,7 +121,7 @@ html[data-theme="xp"] .tile-more.pressed { background: linear-gradient(180deg, #
 /* its level: a shining bar in its colour */
 html[data-theme="xp"] .tile-slider { background: #ffffff; border: 1px solid #686868; border-radius: 0.2rem; }
 html[data-theme="xp"] .tile-slider .fill {
-  inset: 0.18rem; border-radius: 0.1rem;
+  border-radius: 0.1rem;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.12)),
     linear-gradient(90deg, rgba(var(--tile-rgb), 0.55), rgb(var(--tile-rgb)));
 }
@@ -163,7 +170,8 @@ html[data-theme="xp"] .ring-close.back.pressed { background: radial-gradient(cir
 /* --------------------------------- the Show's clock: the taskbar's corner */
 html[data-theme="xp"].shape-wide .clock {
   padding: 0.3rem 0.9rem; font-size: 2rem; border: 1px solid #095bc9; border-radius: 0.2rem;
-  background: linear-gradient(180deg, #0c59b9 0%, #139ee9 8%, #18b9f4 40%, #0f8ee6 92%, #0d7ad0 100%);
+  /* background: linear-gradient(180deg, #0c59b9 0%, #139ee9 8%, #18b9f4 40%, #0f8ee6 92%, #0d7ad0 100%); */
+  background: linear-gradient(180deg, #1941a5 0%, #245edb 14%, #3f8cf3 32%, #245edb 72%, #1941a5 100%);
   box-shadow: inset 0.06rem 0 0.06rem #18bbff;
 }
 
